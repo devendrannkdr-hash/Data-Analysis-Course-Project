@@ -6,6 +6,8 @@ This assignment covers three fundamental Python programming concepts: `while` lo
 
 The programs are designed for beginners and can be executed in Google Colab or any Python 3 environment.
 
+**Google folder link : [Google Colab](https://drive.google.com/drive/folders/1hXvTGaHSJNsdjnM7IPuOXWwy337J5Oaq?usp=sharing)**
+
 ## 🎯 Objectives
 
 - Understand and implement a `while` loop.
@@ -210,9 +212,3 @@ Your BMI is: 22.10
 ## 🎓 Learning Outcomes
 
 By completing this assignment, learners gain practical experience with Python loops, loop control statements, and functions. The exercises demonstrate how to repeat instructions, make decisions based on user input, and organise calculations into reusable functions.
-
-## 👩‍💻 Author
-
-**Devendran G.**
-
-Python Fundamentals – Assignment 3
