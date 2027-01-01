@@ -1,8 +1,6 @@
-# Python DA Assignment 2 – Data Visualization
+# Python Data Analysis – Assignment 2: Data Visualization
 
-
-### **Python DA Assignment 2-Data Visualization**
-
+## **Python DA Assignment 2-Data Visualization**
 
 ### **Assignment Task Overview**
 
@@ -17,7 +15,6 @@ missing values, explore trends, and create visualizations to gain insights into 
 customer behavior using Pandas, Matplotlib, and Seaborn
 
 **Google folder link : [Google Colab](https://drive.google.com/drive/folders/1hXvTGaHSJNsdjnM7IPuOXWwy337J5Oaq?usp=drive_link)**
-
 
 ### **Assignment Tasks:**
 1)Loading the Taxis Dataset using the following code:
@@ -42,6 +39,32 @@ df = sns.load_dataset("taxis")
 df.head()
 ```
 
+
+**Saved output:**
+
+
+```text
+pickup             dropoff  passengers  distance  fare   tip  \
+0 2019-03-23 20:21:09 2019-03-23 20:27:24           1      1.60   7.0  2.15   
+1 2019-03-04 16:11:55 2019-03-04 16:19:00           1      0.79   5.0  0.00   
+2 2019-03-27 17:53:01 2019-03-27 18:00:25           1      1.37   7.5  2.36   
+3 2019-03-10 01:23:59 2019-03-10 01:49:51           1      7.70  27.0  6.15   
+4 2019-03-30 13:27:42 2019-03-30 13:37:14           3      2.16   9.0  1.10   
+
+   tolls  total   color      payment            pickup_zone  \
+0    0.0  12.95  yellow  credit card        Lenox Hill West   
+1    0.0   9.30  yellow         cash  Upper West Side South   
+2    0.0  14.16  yellow  credit card          Alphabet City   
+3    0.0  36.95  yellow  credit card              Hudson Sq   
+4    0.0  13.40  yellow  credit card           Midtown East   
+
+            dropoff_zone pickup_borough dropoff_borough  
+0    UN/Turtle Bay South      Manhattan       Manhattan  
+1  Upper West Side South      Manhattan       Manhattan  
+2           West Village      Manhattan       Manhattan  
+3         Yorkville West      Manhattan       Manhattan  
+4         Yorkville West      Manhattan       Manhattan
+```
 
 2)Handling Missing Values
 
@@ -116,20 +139,86 @@ df_clean.head()
 ```
 
 
+**Saved output:**
+
+
+```text
+Missing Values Before Cleaning:
+pickup              0
+dropoff             0
+passengers          0
+distance            0
+fare                0
+tip                 0
+tolls               0
+total               0
+color               0
+payment            44
+pickup_zone        26
+dropoff_zone       45
+pickup_borough     26
+dropoff_borough    45
+dtype: int64
+
+Rows Removed: 69
+Remaining Rows: 6364
+
+Missing Values After Cleaning:
+pickup             0
+dropoff            0
+passengers         0
+distance           0
+fare               0
+tip                0
+tolls              0
+total              0
+color              0
+payment            0
+pickup_zone        0
+dropoff_zone       0
+pickup_borough     0
+dropoff_borough    0
+dtype: int64
+
+Original Dataset: (6433, 14)
+Cleaned Dataset: (6364, 14)
+```
+
+
+```text
+pickup             dropoff  passengers  distance  fare   tip  \
+0 2019-03-23 20:21:09 2019-03-23 20:27:24           1      1.60   7.0  2.15   
+1 2019-03-04 16:11:55 2019-03-04 16:19:00           1      0.79   5.0  0.00   
+2 2019-03-27 17:53:01 2019-03-27 18:00:25           1      1.37   7.5  2.36   
+3 2019-03-10 01:23:59 2019-03-10 01:49:51           1      7.70  27.0  6.15   
+4 2019-03-30 13:27:42 2019-03-30 13:37:14           3      2.16   9.0  1.10   
+
+   tolls  total   color      payment            pickup_zone  \
+0    0.0  12.95  yellow  credit card        Lenox Hill West   
+1    0.0   9.30  yellow         cash  Upper West Side South   
+2    0.0  14.16  yellow  credit card          Alphabet City   
+3    0.0  36.95  yellow  credit card              Hudson Sq   
+4    0.0  13.40  yellow  credit card           Midtown East   
+
+            dropoff_zone pickup_borough dropoff_borough  
+0    UN/Turtle Bay South      Manhattan       Manhattan  
+1  Upper West Side South      Manhattan       Manhattan  
+2           West Village      Manhattan       Manhattan  
+3         Yorkville West      Manhattan       Manhattan  
+4         Yorkville West      Manhattan       Manhattan
+```
+
 ● Impute missing values using appropriate strategies based on the column type (e.g.,
 using the mean, median, or mode for numerical columns and the mode for categorical
 columns).
 
-
 ● For columns that are critical and cannot be reasonably imputed, remove rows with
 missing values to maintain data integrity.
-
 
 3)Visualizations using Matplotlib/Pandas Plot:
 
 
 ```python
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -141,7 +230,6 @@ sns.set_style("whitegrid")
 df_clean['pickup'] = pd.to_datetime(df_clean['pickup'])
 ```
 
-
 **★ Line Chart**
 
 Plot a line chart to visualize the fare over time, using the pickup timestamp as the x-axis and
@@ -149,7 +237,6 @@ fare as the y-axis. Ensure the pickup column is converted to a datetime format b
 
 
 ```python
-
 # Sort data by pickup timestamp
 line_data = df_clean.sort_values('pickup')
 
@@ -173,6 +260,11 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 11](outputs/cell_11_output_1.png)
+
 **★ Bar Chart**
 
 Create a bar chart to show the total fare for each pickup_borough. Group the data by
@@ -180,7 +272,6 @@ pickup_borough and sum the fare for each group.
 
 
 ```python
-
 # Group data by pickup borough and calculate total fare
 borough_fare = df_clean.groupby(
     'pickup_borough'
@@ -205,6 +296,11 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 13](outputs/cell_13_output_1.png)
+
 **★ Pie Chart**
 
 Plot a pie chart showing the distribution of trips based on the payment method (credit card,
@@ -212,7 +308,6 @@ cash, etc.). Each slice should represent the count of trips for a specific payme
 
 
 ```python
-
 # Count trips by payment method
 payment_counts = df_clean['payment'].value_counts()
 
@@ -234,6 +329,11 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 15](outputs/cell_15_output_1.png)
+
 **★ Histogram**
 
 Create a histogram to visualize the distribution of distance. Customize the number of bins for
@@ -241,7 +341,6 @@ better granularity and ensure the plot is easy to interpret.
 
 
 ```python
-
 # Create histogram
 plt.figure(figsize=(10, 6))
 
@@ -261,6 +360,11 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 17](outputs/cell_17_output_1.png)
+
 **★ Box Plot**
 
 Plot a box plot to visualize the distribution of tip amounts for each pickup_borough. Use
@@ -268,7 +372,6 @@ pickup_borough as the categorical axis and tip as the numeric axis.
 
 
 ```python
-
 # Create box plot
 plt.figure(figsize=(10, 6))
 
@@ -290,11 +393,15 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 19](outputs/cell_19_output_2.png)
+
 4)Visualizations using Seaborn:
 
 
 ```python
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -303,7 +410,6 @@ import seaborn as sns
 sns.set_style("whitegrid")
 ```
 
-
 **★ Count Plot**
 
 Create a count plot to visualize the number of trips in each pickup_borough. The x-axis should
@@ -311,7 +417,6 @@ represent the boroughs, and the y-axis should show the count of trips.
 
 
 ```python
-
 plt.figure(figsize=(10, 6))
 
 sns.countplot(
@@ -329,6 +434,11 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 23](outputs/cell_23_output_1.png)
+
 **★ Scatter Plot**
 
 Plot a scatter plot to show the relationship between distance and fare. Use distance on the
@@ -337,7 +447,6 @@ pickup_borough to differentiate the trips by their respective boroughs.
 
 
 ```python
-
 plt.figure(figsize=(10, 6))
 
 sns.scatterplot(
@@ -358,6 +467,11 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 25](outputs/cell_25_output_1.png)
+
 **★ Heatmap**
 
 Plot a heatmap to visualize the correlation between numerical variables such as distance, fare,
@@ -365,7 +479,6 @@ tip, tolls, and total. Use a correlation matrix to highlight the relationships.
 
 
 ```python
-
 # Select numerical columns
 numerical_data = df_clean[
     ['distance', 'fare', 'tip', 'tolls', 'total']
@@ -391,6 +504,11 @@ plt.tight_layout()
 plt.show()
 ```
 
+
+**Saved output:**
+
+
+![Output from notebook cell 27](outputs/cell_27_output_1.png)
 
 **★ Pair Plot**
 
@@ -430,6 +548,11 @@ plt.show()
 ```
 
 
+**Saved output:**
+
+
+![Output from notebook cell 29](outputs/cell_29_output_1.png)
+
 **★ Violin Plot**
 
 Plot a violin plot to show the distribution of fare for each payment method. Use the payment
@@ -437,7 +560,6 @@ method as the categorical axis and fare as the numeric axis to visualize its dis
 
 
 ```python
-
 plt.figure(figsize=(10, 6))
 
 sns.violinplot(
@@ -455,6 +577,11 @@ plt.tight_layout()
 plt.show()
 ```
 
+
+**Saved output:**
+
+
+![Output from notebook cell 31](outputs/cell_31_output_1.png)
 
 ## 5) One-Page Summary – Findings and Conclusion
 
@@ -481,6 +608,3 @@ The assignment demonstrates how Python data-cleaning and visualization technique
 
 ### Tools and Technologies
 Python, Google Colab, Pandas, Matplotlib and Seaborn.
-
-**Submission note:** Save this notebook and the one-page summary document in a Google Drive folder and share the folder with View access, as required by the assignment.
-
